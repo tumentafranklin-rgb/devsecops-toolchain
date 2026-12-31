@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "filecheck"
+version = "1.0.0"
+description = "Finds files that were changed, removed or added"
+requires-python = ">=3.12"
+
+[project.scripts]
+filecheck = "filecheck.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
