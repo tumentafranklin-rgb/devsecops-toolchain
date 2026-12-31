@@ -33,6 +33,8 @@ I added a function that runs any text as a command (`shell=True`).
 | 2 | Stopped by the code scan | nothing |
 | 3 | Passed after `git revert` | 1.0.3 |
 
+![Nexus holds 1.0.1 and 1.0.3, but not 1.0.2](docs/nexus-releases.png)
+
 I also tried to upload a different 1.0.3, and Nexus refused it.
 
 ## Security choices
