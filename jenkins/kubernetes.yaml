@@ -87,6 +87,11 @@ spec:
                 secretKeyRef:
                   name: jenkins-admin
                   key: password
+            - name: NEXUS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: nexus-publisher
+                  key: password
           ports:
             - containerPort: 8080
           securityContext:

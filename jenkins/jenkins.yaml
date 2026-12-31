@@ -22,22 +22,29 @@ unclassified:
   location:
     url: http://localhost:8082/
 
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - usernamePassword:
+              scope: GLOBAL
+              id: nexus
+              username: jenkins
+              password: ${NEXUS_PASSWORD}
+
 jobs:
   - script: |
-      pipelineJob('hello') {
+      pipelineJob('filecheck') {
         definition {
-          cps {
-            sandbox(true)
-            script('''
-              pipeline {
-                agent { kubernetes { } }
-                stages {
-                  stage('Hello') {
-                    steps { sh 'echo "Hello from a temporary build machine: $(hostname)"' }
-                  }
-                }
+          cpsScm {
+            scm {
+              git {
+                remote { url('https://github.com/tumentafranklin-rgb/devsecops-toolchain.git') }
+                branch('main')
               }
-            '''.stripIndent())
+            }
+            scriptPath('Jenkinsfile')
+            lightweight(true)
           }
         }
       }
